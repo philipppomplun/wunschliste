@@ -252,7 +252,14 @@
       transition: transform .25s var(--ease), border-color .2s, background-color .2s;
     }
 
-    .btn-toggle:hover {
+    .btn-toggle:disabled {
+      cursor: not-allowed;
+      color: var(--dim);
+      transform: none;
+      background: transparent;
+    }
+
+    .btn-toggle:not(:disabled):hover {
       transform: translateY(-2px);
       border-color: #444;
       background-color: var(--surface-2);
@@ -319,6 +326,7 @@
 
     let gifts = [];
     let boughtItemsMap = {};
+    let statusOk = false; // false, wenn jsonbin nicht erreichbar ist
 
     async function loadGiftsFromSheet() {
       try {
@@ -351,10 +359,13 @@
     async function loadStatus() {
       try {
         const res = await fetch(`https://api.jsonbin.io/v3/b/${BIN_ID}/latest`, {
-          headers: { 'X-Master-Key': API_KEY }
+          headers: { 'X-Master-Key': API_KEY },
+          signal: AbortSignal.timeout(6000)
         });
+        if (!res.ok) throw new Error('Status ' + res.status);
         const data = await res.json();
         boughtItemsMap = data.record && Object.keys(data.record).length > 0 ? data.record : {};
+        statusOk = true;
       } catch (e) {
         console.error("Fehler beim Laden des Status:", e);
       }
@@ -367,6 +378,7 @@
     }
 
     async function toggleBought(id) {
+      if (!statusOk) return; // nichts überschreiben, solange der Status nicht geladen ist
       boughtItemsMap[id] = !boughtItemsMap[id];
       renderWishlist();
 
@@ -410,8 +422,8 @@
                 <span>${isBought ? 'Schon weg' : 'Ansehen'}</span>
                 <svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
               </a>
-              <button class="btn-toggle" onclick="toggleBought(${gift.id})">
-                ${isBought ? 'Wieder freigeben' : 'Schenke ich!'}
+              <button class="btn-toggle" onclick="toggleBought(${gift.id})" ${statusOk ? '' : 'disabled'}>
+                ${!statusOk ? 'Gerade nicht verfügbar' : (isBought ? 'Wieder freigeben' : 'Schenke ich!')}
               </button>
             </div>
           </div>
