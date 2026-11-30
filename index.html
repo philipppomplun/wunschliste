@@ -263,7 +263,10 @@
       outline-offset: 3px;
     }
 
-    .card.is-bought { opacity: 0.55; }
+    /* Geschenkt: Bild + Text gedimmt, Badge bleibt voll sichtbar */
+    .card.is-bought .card-info,
+    .card.is-bought .card-img { opacity: 0.55; }
+    .card.is-bought .card-img-container { background-color: #939393; }
     .card.is-bought:hover { transform: none; box-shadow: none; }
     .card.is-bought .badge-bought { display: block; }
 
