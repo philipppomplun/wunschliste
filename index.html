@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d0d0d" />
+  <meta name="theme-color" content="#000000" />
   <title>Philiz Navidad</title>
 
   <!-- Geschenk-Emoji Favicon -->
@@ -17,7 +17,7 @@
   <style>
     :root {
       /* Farben von philipppomplun.de */
-      --bg: #0d0d0d;
+      --bg: #000000;
       --surface: #1a1a1a;
       --surface-2: #222222;
       --line: #292929;
@@ -264,11 +264,15 @@
     }
 
     /* Geschenkt: Bild + Text gedimmt, Badge bleibt voll sichtbar */
-    .card.is-bought .card-info,
-    .card.is-bought .card-img { opacity: 0.55; }
-    .card.is-bought .card-img-container { background-color: #939393; }
+    .card.is-bought .card-info { opacity: 0.55; }
+    .card.is-bought .card-img-container::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.45);
+    }
+    .card.is-bought .badge-bought { display: block; z-index: 1; }
     .card.is-bought:hover { transform: none; box-shadow: none; }
-    .card.is-bought .badge-bought { display: block; }
 
     .card.is-bought .btn-shop {
       pointer-events: none;
