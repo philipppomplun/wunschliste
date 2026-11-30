@@ -173,8 +173,15 @@
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: .02em;
-      transform: rotate(4deg);
+      align-items: center;
+      gap: 5px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .badge-bought svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
     }
 
     .card-info {
@@ -278,7 +285,7 @@
       inset: 0;
       background: rgba(26, 26, 26, 0.45);
     }
-    .card.is-bought .badge-bought { display: block; z-index: 1; }
+    .card.is-bought .badge-bought { display: inline-flex; z-index: 1; }
     .card.is-bought:hover { transform: none; box-shadow: none; }
 
     .card.is-bought .btn-shop {
@@ -412,7 +419,7 @@
         card.innerHTML = `
           <div class="card-img-container">
             <img src="${gift.image}" alt="${gift.title}" class="card-img" />
-            <span class="badge-bought">✓ Geschenkt</span>
+            <span class="badge-bought"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.8 8.3l2.1 2.1 4.3-4.5" fill="none" stroke="#73d98c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Geschenkt</span>
           </div>
           <div class="card-info">
             <h2 class="card-title">${gift.title}</h2>
